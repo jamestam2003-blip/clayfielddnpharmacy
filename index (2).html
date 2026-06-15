@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clayfield Day &amp; Night Pharmacy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #3E6B8A;
+      --blue-dark:   #2B4E68;
+      --blue-light:  #EBF3F8;
+      --yellow:      #F5C518;
+      --yellow-dark: #D4A800;
+      --navy:        #1E3A5F;
+      --white:       #FFFFFF;
+      --off-white:   #F5F8FA;
+      --text:        #2D3748;
+      --text-light:  #5A6A7E;
+      --border:      #C8DCE8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--blue);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      box-shadow: 0 2px 12px rgba(30,58,95,0.25);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-svg {
+      height: 52px; width: 52px;
+      flex-shrink: 0;
+    }
+    .nav-name-text {
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--white); line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      color: rgba(255,255,255,0.88); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow) !important;
+      color: var(--navy) !important;
+      padding: 9px 20px; border-radius: 6px;
+      transition: background 0.2s !important;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--yellow-dark) !important; color: var(--navy) !important; }
+
+    /* ── YELLOW STRIPE ── */
+    .stripe { height: 6px; background: var(--yellow); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--blue);
+      position: relative; overflow: hidden;
+      min-height: 480px; display: flex; align-items: center;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image: radial-gradient(circle, white 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .hero-accent {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 40%;
+      background: linear-gradient(135deg, transparent 0%, rgba(245,197,24,0.12) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1140px; margin: 0 auto;
+      padding: 80px 5%; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(245,197,24,0.15);
+      border: 1px solid rgba(245,197,24,0.45);
+      color: var(--yellow); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 22px;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero h1 {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.15; max-width: 620px; margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: normal; color: var(--yellow); }
+    .hero-sub {
+      color: rgba(255,255,255,0.80); font-size: 1.05rem;
+      max-width: 480px; margin-bottom: 36px; line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--yellow); color: var(--navy);
+      font-weight: 700; font-size: 0.95rem;
+      padding: 13px 28px; border-radius: 7px; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(245,197,24,0.4);
+      font-family: 'Source Sans 3', Arial, sans-serif;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(245,197,24,0.5); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12); color: var(--white);
+      font-weight: 600; font-size: 0.95rem;
+      padding: 13px 28px; border-radius: 7px; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.35); transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── HOURS STRIP ── */
+    .hours-strip {
+      background: var(--navy); color: var(--white);
+      padding: 15px 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 36px; flex-wrap: wrap; font-size: 0.875rem; font-weight: 500;
+    }
+    .hours-strip strong { color: var(--yellow); }
+    .hours-item { display: flex; align-items: center; gap: 8px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 72px 5%; }
+    .section-inner { max-width: 1140px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700;
+      color: var(--navy); margin-bottom: 14px; line-height: 1.2;
+    }
+    .section-title em { font-style: normal; color: var(--blue); }
+    .section-body {
+      color: var(--text-light); font-size: 1rem;
+      max-width: 560px; line-height: 1.75; margin-bottom: 44px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--off-white); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 26px 22px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(62,107,138,0.13);
+      border-color: var(--blue);
+    }
+    .service-icon { font-size: 1.9rem; margin-bottom: 12px; }
+    .service-card h3 {
+      font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 7px;
+    }
+    .service-card p { font-size: 0.875rem; color: var(--text-light); line-height: 1.65; }
+    .service-tag {
+      display: inline-block; margin-top: 12px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--blue);
+      background: var(--blue-light); padding: 3px 10px; border-radius: 12px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--blue-light); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center;
+    }
+    .about-card {
+      background: var(--white); border-radius: 14px;
+      padding: 32px; box-shadow: 0 8px 32px rgba(62,107,138,0.13);
+      border-top: 5px solid var(--yellow);
+    }
+    .about-card-head {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 22px;
+    }
+    .about-emblem {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--blue); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0; color: white;
+    }
+    .about-card-head h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .about-card-head p { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+    .about-hours table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .about-hours tr { border-bottom: 1px solid var(--border); }
+    .about-hours tr:last-child { border-bottom: none; }
+    .about-hours td { padding: 8px 4px; color: var(--text); }
+    .about-hours td:last-child { text-align: right; font-weight: 600; color: var(--blue); }
+    .today-row td { color: var(--navy) !important; font-weight: 700 !important; }
+    .today-row td:first-child::after { content: ' (Today)'; font-size: 0.72rem; color: var(--yellow-dark); font-weight: 700; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .pill {
+      background: var(--white); border: 1.5px solid var(--border);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 0.8rem; color: var(--blue); font-weight: 600;
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 44px; align-items: start;
+    }
+    .contact-cards { display: flex; flex-direction: column; gap: 14px; }
+    .contact-card {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--off-white); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 18px 20px;
+    }
+    .contact-card-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-card h4 {
+      font-weight: 700; font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-light); margin-bottom: 4px;
+    }
+    .contact-card a, .contact-card p {
+      font-size: 0.95rem; color: var(--navy);
+      text-decoration: none; font-weight: 600;
+    }
+    .contact-card a:hover { color: var(--blue); text-decoration: underline; }
+    .dir-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 6px; font-size: 0.8rem; color: var(--blue) !important;
+      font-weight: 600 !important;
+    }
+    .map-embed { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); box-shadow: 0 4px 18px rgba(62,107,138,0.1); }
+    .map-embed iframe { width: 100%; height: 360px; border: none; display: block; }
+    .map-link {
+      display: block; text-align: center; margin-top: 12px;
+      font-size: 0.875rem; font-weight: 600; color: var(--blue); text-decoration: none;
+    }
+    .map-link:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    .footer-stripe { height: 5px; background: var(--yellow); }
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.6);
+      padding: 32px 5%; text-align: center;
+      font-size: 0.82rem; line-height: 1.9;
+    }
+    footer strong { display: block; color: var(--white); font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
+    footer a { color: var(--yellow); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      section { padding: 48px 5%; }
+      .hours-strip { gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-badge::before { animation: none; }
+      .btn-primary:hover, .service-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <svg class="nav-logo-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-label="Day Night logo">
+      <!-- Sun rays -->
+      <g stroke="#F5C518" stroke-width="2.5" stroke-linecap="round">
+        <line x1="30" y1="4"  x2="30" y2="10"/>
+        <line x1="30" y1="50" x2="30" y2="56"/>
+        <line x1="4"  y1="30" x2="10" y2="30"/>
+        <line x1="50" y1="30" x2="56" y2="30"/>
+        <line x1="10.5" y1="10.5" x2="15" y2="15"/>
+        <line x1="45"   y1="45"   x2="49.5" y2="49.5"/>
+        <line x1="49.5" y1="10.5" x2="45"   y2="15"/>
+        <line x1="15"   y1="45"   x2="10.5" y2="49.5"/>
+      </g>
+      <!-- Sun circle -->
+      <circle cx="30" cy="30" r="16" fill="#F5C518"/>
+      <!-- Night half overlay -->
+      <path d="M30 14 A16 16 0 0 1 30 46 Z" fill="#1E3A5F"/>
+      <!-- DAY text -->
+      <text x="24" y="28" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#1E3A5F" text-anchor="middle">DAY</text>
+      <!-- NIGHT text -->
+      <text x="36" y="34" font-family="Arial,sans-serif" font-size="5" font-weight="700" fill="#F5C518" text-anchor="middle">NIGHT</text>
+    </svg>
+    <span class="nav-name-text">Clayfield Day &amp; Night Pharmacy</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Hours</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0732624144" class="nav-cta">📞 Call Us</a></li>
+  </ul>
+</nav>
+<div class="stripe"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg-pattern" aria-hidden="true"></div>
+  <div class="hero-accent" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Open Now · Closes 10 pm</div>
+    <h1>Your local pharmacy,<br>open <em>day and night.</em></h1>
+    <p class="hero-sub">
+      Serving Clayfield and surrounds every day of the week —
+      from 7:30 am right through to 10 pm.
+      Prescriptions, vaccinations and health advice, whenever you need us.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:0732624144" class="btn-primary">📞 07 3262 4144</a>
+      <a href="#contact" class="btn-secondary">Find Us</a>
+    </div>
+  </div>
+</header>
+
+<!-- HOURS STRIP -->
+<div class="hours-strip">
+  <div class="hours-item">🌅&nbsp; Mon – Fri &nbsp;<strong>7:30 am – 10 pm</strong></div>
+  <div class="hours-item">☀️&nbsp; Sat – Sun &nbsp;<strong>8:00 am – 10 pm</strong></div>
+  <div class="hours-item">♿&nbsp; Wheelchair accessible</div>
+  <div class="hours-item">💊&nbsp; eScripts accepted</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <p class="section-label">What we offer</p>
+    <h2 class="section-title">Your neighbourhood pharmacy,<br><em>fully equipped</em></h2>
+    <p class="section-body">
+      From everyday health essentials to professional clinical services,
+      Clayfield Day &amp; Night Pharmacy is here to help you feel your best.
+    </p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💊</div>
+        <h3>Prescriptions</h3>
+        <p>Fast, accurate dispensing for all prescription medications, including electronic prescriptions (eScript).</p>
+        <span class="service-tag">eScript ready</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💉</div>
+        <h3>Vaccinations</h3>
+        <p>Flu, COVID-19, travel vaccines and more — administered by our trained pharmacists on site.</p>
+        <span class="service-tag">Walk-ins welcome</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🩺</div>
+        <h3>Health Consultations</h3>
+        <p>One-on-one advice on medications, chronic conditions, and general wellbeing from our experienced team.</p>
+        <span class="service-tag">No appointment needed</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧴</div>
+        <h3>Skincare &amp; Beauty</h3>
+        <p>A curated range of skincare, vitamins, supplements, and health &amp; beauty products.</p>
+        <span class="service-tag">Wide range</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🩸</div>
+        <h3>Blood Pressure Checks</h3>
+        <p>Quick, free blood pressure monitoring available in-store any time during opening hours.</p>
+        <span class="service-tag">Free service</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Medication Packing</h3>
+        <p>Webster-pak and blister-pack services to help you manage multiple medications safely.</p>
+        <span class="service-tag">Ask in store</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-card">
+          <div class="about-card-head">
+            <div class="about-emblem">⚕</div>
+            <div>
+              <h3>Opening Hours</h3>
+              <p>731 Sandgate Road, Clayfield QLD 4011</p>
+            </div>
+          </div>
+          <div class="about-hours">
+            <table>
+              <tr class="today-row"><td>Monday</td><td>7:30 am – 10:00 pm</td></tr>
+              <tr><td>Tuesday</td><td>7:30 am – 10:00 pm</td></tr>
+              <tr><td>Wednesday</td><td>7:30 am – 10:00 pm</td></tr>
+              <tr><td>Thursday</td><td>7:30 am – 10:00 pm</td></tr>
+              <tr><td>Friday</td><td>7:30 am – 10:00 pm</td></tr>
+              <tr><td>Saturday</td><td>8:00 am – 10:00 pm</td></tr>
+              <tr><td>Sunday</td><td>8:00 am – 10:00 pm</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">About us</p>
+        <h2 class="section-title">A pharmacy that goes the <em>extra hours</em></h2>
+        <p class="section-body">
+          Clayfield Day &amp; Night Pharmacy has been a trusted part of the local community,
+          staying open late every single day so you're never left without care when you need it most.
+          Our pharmacists are ready to help — whether it's filling a late prescription, answering a
+          health question, or pointing you to the right product.
+        </p>
+        <div class="pill-list">
+          <span class="pill">♿ Wheelchair accessible</span>
+          <span class="pill">📱 eScripts accepted</span>
+          <span class="pill">💬 Friendly staff</span>
+          <span class="pill">🏥 Near public transport</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get in touch</p>
+    <h2 class="section-title">Visit or contact us</h2>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>731 Sandgate Road<br>Clayfield QLD 4011</p>
+            <a href="https://www.google.com.au/maps/dir/?api=1&destination=731%20Sandgate%20Road%20CLAYFIELD%20QLD%204011" target="_blank" rel="noopener" class="dir-link">↗ Get directions in Google Maps</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:0732624144">07 3262 4144</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📠</div>
+          <div>
+            <h4>Fax</h4>
+            <p>07 3862 3277</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:clayfielddnpharmacy@gmail.com">clayfielddnpharmacy@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">♿</div>
+          <div>
+            <h4>Accessibility</h4>
+            <p>Fully wheelchair accessible</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=731+Sandgate+Road+Clayfield+QLD+4011"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Clayfield Day &amp; Night Pharmacy location"
+          ></iframe>
+        </div>
+        <a href="https://www.google.com.au/maps/dir/?api=1&destination=731%20Sandgate%20Road%20CLAYFIELD%20QLD%204011" target="_blank" rel="noopener" class="map-link">↗ Open in Google Maps for directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-stripe"></div>
+<footer>
+  <strong>Clayfield Day &amp; Night Pharmacy</strong>
+  731 Sandgate Road, Clayfield QLD 4011 &nbsp;·&nbsp;
+  <a href="tel:0732624144">07 3262 4144</a> &nbsp;·&nbsp;
+  <a href="mailto:clayfielddnpharmacy@gmail.com">Email us</a>
+  <br>
+  Open 7:30 am – 10 pm weekdays &nbsp;|&nbsp; 8 am – 10 pm weekends
+  <br><br>
+  © 2026 Clayfield Day &amp; Night Pharmacy. All rights reserved.
+</footer>
+
+</body>
+</html>
